@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твои требования</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="section">
+    <h2>Требования</h2>
+
+    <p> Помнишь, ты отправил мне целую вакансию на роль спутницы твоей жизни. 
+        Там было очень много требований и я решила рассмотреть ее, выяснить подхожу ли я.
+        Ну, посмотрим...
+    </p>
+    
+<div class="card">
+    <img src="фотки/еда.jpeg " style="width:230px; height:380px; border-radius:15px;">
+    <h4>Быт и уют🥘</h4>
+    <p>Тут сомнений не должно быть, я прекрасная хозяйка и отлично со всем этим справлюсь. Но без твоей помощи будет тяжело.</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/каприз.jpeg" style="width:230px; height: 380px;border-radius:15px;">
+    <h4>Личные качества🤓</h4>
+    <p>Я могу дать гарантию, что раньше тебя не постарею. А так, тут уже тебе решать: внешний вид вполне хороший, я верна и предана тебе, а насчет характера пока не уверена.</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/близость.jpeg" style="width:230px; height: 380px;border-radius:15px;">
+    <h4>Близость и досуг👄</h4>
+    <p> Don't worry about it. Everything will be fine.</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/манипуляции.jpeg" style="width:280px; height: 380px;border-radius:15px;">
+    <h4>Социальные установки😌</h4>
+    <p>Честно говоря, я вообще не манипулятор. Я постараюсь быть хорошей девочкой.</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+
+
+<script>
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerText = likes + " лайков";
+
+function like() {
+    likes++;
+    localStorage.setItem("likes", likes);
+    document.getElementById("likeCount").innerText = likes + " лайков";
+}
+
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let comment = input.value;
+
+    if (comment === "") return;
+
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    comments.push(comment);
+    localStorage.setItem("comments", JSON.stringify(comments));
+
+    renderComments();
+    input.value = "";
+}
+
+function renderComments() {
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    let list = document.getElementById("comments");
+    list.innerHTML = "";
+
+    comments.forEach(c => {
+        let li = document.createElement("li");
+        li.innerText = c;
+        list.appendChild(li);
+    });
+}
+
+renderComments();
+</script>
+
+    <!-- переход дальше -->
+    <a href="resume.html" class="btn">Дальше у нас само резюме </a>
+</section>
+
+</body>
+</html>

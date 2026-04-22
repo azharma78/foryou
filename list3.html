@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фотки</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="section">
+    <h2>Как вы и просили, как долго ждали. </h2>
+
+    <p> Жду ответа после просмотра😉</p>
+    
+<div class="card">
+    <img src="фотки/фото1.jpeg " style="width:270px; height:300px; border-radius:15px;">
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/фото2.jpeg" style="width:270px; height: 380px;border-radius:15px;">
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/фото3.jpeg" style="width:280px; height: 380px;border-radius:15px;">
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/фото4.jpeg" style="width:280px; height: 380px;border-radius:15px;">
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/фото5.jpeg" style="width:280px; height: 380px;border-radius:15px;">
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<p>Благодарю за просмотр и время. Надеюсь тебе понравилось.</p>
+
+
+<script>
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerText = likes + " лайков";
+
+function like() {
+    likes++;
+    localStorage.setItem("likes", likes);
+    document.getElementById("likeCount").innerText = likes + " лайков";
+}
+
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let comment = input.value;
+
+    if (comment === "") return;
+
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    comments.push(comment);
+    localStorage.setItem("comments", JSON.stringify(comments));
+
+    renderComments();
+    input.value = "";
+}
+
+function renderComments() {
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    let list = document.getElementById("comments");
+    list.innerHTML = "";
+
+    comments.forEach(c => {
+        let li = document.createElement("li");
+        li.innerText = c;
+        list.appendChild(li);
+    });
+}
+
+renderComments();
+</script>
+
+    <!-- переход дальше -->
+    <a href="index.html" class="btn">На начало </a>
+</section>
+
+</body>
+</html>
